@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Jack's music video portfolio — full-length lyric motion-graphics films: Bairan, Kun Faya Kun, and a Kun Faya Kun × Bairan mashup, each scene timed to the voice." />
+<link rel="icon" href="data:," />
+<title>Jack — Music Video Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#eceef1; --bg-2:#e2e5ea; --surface:#ffffff; --surface-2:#f6f7f9;
+    --ink:#17141f; --muted:#5b5568; --line:#d4d8df;
+    --amber:#a96f0e; --amber-soft:#f3e2bd; --rose:#b13a63; --teal:#0e6e66;
+    --player-bg:#100d16; --shadow:0 24px 60px rgba(23,20,31,.18);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c0a11; --bg-2:#12101a; --surface:#17131f; --surface-2:#1e1929;
+      --ink:#f3eee4; --muted:#a79fb4; --line:#2b2438;
+      --amber:#e8b34b; --amber-soft:#3a2d12; --rose:#ef7ba4; --teal:#4fd1c0;
+      --player-bg:#000; --shadow:0 24px 60px rgba(0,0,0,.55);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important; animation:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Manrope",system-ui,sans-serif; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block; max-width:100%}
+  a{color:inherit}
+  button{font:inherit; cursor:pointer; min-height:2.25rem}
+  :focus-visible{outline:3px solid var(--amber); outline-offset:3px; border-radius:6px}
+  .wrap{width:min(1180px,100% - 2.5rem); margin-inline:auto}
+  .mono{font-family:"IBM Plex Mono",monospace; font-size:.78rem; letter-spacing:.04em}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:20;
+    background:color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.7rem 0}
+  .wordmark{font-family:"Marcellus",serif; font-size:1.35rem; letter-spacing:.14em; text-decoration:none}
+  .wordmark span{color:var(--amber)}
+  .nav-links{display:flex; gap:.25rem; flex-wrap:wrap}
+  .nav-links a{
+    text-decoration:none; font-weight:600; font-size:.92rem; color:var(--muted);
+    padding:.55rem .8rem; border-radius:999px; min-height:2.25rem; display:inline-flex; align-items:center;
+  }
+  .nav-links a:hover{color:var(--ink); background:var(--surface-2)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:3.2rem 0 2.6rem; overflow:hidden}
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:3rem; align-items:center}
+  .hero h1{
+    font-family:"Marcellus",serif; font-weight:400;
+    font-size:clamp(2.9rem,7vw,5.2rem); line-height:1.02; margin:0 0 1.1rem; letter-spacing:.01em;
+  }
+  .hero h1 em{font-style:normal; color:var(--amber)}
+  .lede{font-size:clamp(1.05rem,2vw,1.25rem); color:var(--muted); max-width:34rem; margin:0 0 1.8rem}
+  .lede strong{color:var(--ink)}
+  .cta-row{display:flex; gap:.8rem; flex-wrap:wrap; margin-bottom:2.4rem}
+  .btn{
+    display:inline-flex; align-items:center; gap:.55rem; text-decoration:none;
+    font-weight:700; padding:.85rem 1.5rem; border-radius:999px; border:1px solid transparent;
+    min-height:3rem; transition:transform .18s ease, background .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-solid{background:var(--ink); color:var(--bg)}
+  .btn-ghost{border-color:var(--line); color:var(--ink); background:transparent}
+  .btn-ghost:hover{background:var(--surface)}
+  .stats{display:flex; gap:2.2rem; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:1.3rem}
+  .stat b{font-family:"Marcellus",serif; font-weight:400; font-size:1.9rem; display:block; line-height:1}
+  .stat span{color:var(--muted); font-size:.85rem; font-weight:600}
+
+  .triptych{display:grid; grid-template-columns:repeat(3,1fr); gap:.9rem; align-items:start}
+  .trip{
+    border:0; padding:0; background:none; border-radius:16px; overflow:hidden;
+    box-shadow:var(--shadow); position:relative; transition:transform .25s ease;
+  }
+  .trip img{aspect-ratio:9/16; object-fit:cover; width:100%}
+  .trip:nth-child(2){margin-top:2.6rem}
+  .trip:nth-child(3){margin-top:1.2rem}
+  .trip:hover{transform:translateY(-6px)}
+  .trip .trip-label{
+    position:absolute; inset:auto 0 0 0; padding:1.6rem .7rem .6rem; text-align:left;
+    background:linear-gradient(transparent,rgba(5,3,10,.82)); color:#fff;
+    font-weight:700; font-size:.82rem; line-height:1.25;
+  }
+  .trip .trip-label small{display:block; font-weight:500; opacity:.85; font-size:.72rem}
+
+  /* ---------- player ---------- */
+  section{padding:3rem 0}
+  .section-head{display:flex; align-items:end; justify-content:space-between; gap:1.5rem; flex-wrap:wrap; margin-bottom:1.8rem}
+  .section-head h2{font-family:"Marcellus",serif; font-weight:400; font-size:clamp(2rem,4.5vw,3rem); margin:0; line-height:1.08}
+  .section-head p{color:var(--muted); margin:.4rem 0 0; max-width:32rem}
+  .player-section{background:var(--bg-2); border-block:1px solid var(--line)}
+  .player-grid{display:grid; grid-template-columns:minmax(300px,420px) 1fr; gap:2.6rem; align-items:start}
+  .player-shell{
+    position:relative; border-radius:24px; overflow:hidden; background:var(--player-bg);
+    box-shadow:var(--shadow); aspect-ratio:9/16; max-height:min(78vh,760px); margin-inline:auto; width:100%;
+  }
+  .player-shell video{width:100%; height:100%; object-fit:cover; display:block}
+  .big-play{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem;
+    background:linear-gradient(rgba(5,3,10,.08),rgba(5,3,10,.45)); border:0; color:#fff; width:100%;
+  }
+  .big-play .disc{
+    width:84px; height:84px; border-radius:50%; display:grid; place-items:center;
+    background:rgba(10,7,16,.55); border:1.5px solid rgba(255,255,255,.75); backdrop-filter:blur(6px);
+    transition:transform .2s ease, background .2s ease;
+  }
+  .big-play:hover .disc{transform:scale(1.07); background:rgba(10,7,16,.75)}
+  .big-play .disc svg{margin-left:5px}
+  .big-play span{font-weight:700; letter-spacing:.02em; text-shadow:0 2px 14px rgba(0,0,0,.6)}
+  .big-play[hidden]{display:none}
+
+  .now-meta{display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:.9rem}
+  .chip{
+    font-family:"IBM Plex Mono",monospace; font-size:.74rem; padding:.32rem .7rem;
+    border:1px solid var(--line); border-radius:999px; color:var(--muted); background:var(--surface);
+  }
+  .chip.accent{color:var(--amber); border-color:color-mix(in srgb,var(--amber) 45%, transparent); background:var(--amber-soft)}
+  .now-title{font-family:"Marcellus",serif; font-weight:400; font-size:clamp(2rem,4.5vw,3.1rem); line-height:1.05; margin:0 0 .35rem}
+  .now-artist{color:var(--muted); font-weight:600; margin:0 0 1rem}
+  .now-desc{color:var(--muted); max-width:36rem; margin:0 0 1.5rem}
+  .now-desc strong{color:var(--ink)}
+  .chapters{margin-bottom:1.8rem}
+  .chapters h3, .playlist h3{font-size:.85rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin:0 0 .7rem}
+  .chapter-row{display:flex; gap:.5rem; flex-wrap:wrap}
+  .chapter{
+    border:1px solid var(--line); background:var(--surface); color:var(--ink);
+    border-radius:999px; padding:.5rem .9rem; font-weight:600; font-size:.88rem;
+    display:inline-flex; gap:.5rem; align-items:center; transition:border-color .15s ease, transform .15s ease;
+  }
+  .chapter:hover{border-color:var(--amber); transform:translateY(-1px)}
+  .chapter time{font-family:"IBM Plex Mono",monospace; font-size:.78rem; color:var(--amber)}
+  .scene-notes{margin:0; padding:0; list-style:none; display:grid; gap:.45rem; color:var(--muted)}
+  .scene-notes li{display:flex; gap:.6rem; align-items:baseline}
+  .scene-notes li::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--amber); flex:none; transform:translateY(-2px)}
+
+  .playlist{display:grid; grid-template-columns:minmax(0,1fr); gap:.7rem; min-width:0}
+  .playlist h3{margin-bottom:.1rem}
+  #playlist{display:grid; grid-template-columns:minmax(0,1fr); gap:.7rem; min-width:0}
+  .player-grid > *{min-width:0}
+  .track{
+    display:flex; gap:1rem; align-items:center; text-align:left; width:100%;
+    background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:.7rem; min-width:0; max-width:100%;
+    color:var(--ink); transition:border-color .15s ease, transform .15s ease;
+  }
+  .track:hover{transform:translateY(-2px)}
+  .track[aria-pressed="true"]{border-color:var(--amber); box-shadow:0 0 0 1px var(--amber) inset}
+  .track img{width:52px; aspect-ratio:9/16; object-fit:cover; border-radius:9px; flex:none}
+  .track .t-main{flex:1; min-width:0; overflow:hidden}
+  .track .t-title{font-weight:800; display:block; line-height:1.25}
+  .track .t-sub{color:var(--muted); font-size:.87rem; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .track .t-dur{font-family:"IBM Plex Mono",monospace; font-size:.82rem; color:var(--muted); flex:none}
+  .track .t-state{flex:none; width:2.3rem; height:2.3rem; border-radius:50%; display:grid; place-items:center; border:1px solid var(--line); color:var(--muted)}
+  .track[aria-pressed="true"] .t-state{background:var(--amber); border-color:var(--amber); color:#171208}
+
+  /* ---------- works ---------- */
+  .filters{display:flex; gap:.5rem; flex-wrap:wrap}
+  .filter{
+    border:1px solid var(--line); background:transparent; color:var(--muted);
+    border-radius:999px; padding:.55rem 1.1rem; font-weight:700;
+  }
+  .filter[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+  .works{display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem}
+  .work{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; display:flex; flex-direction:column;
+  }
+  .work[hidden]{display:none}
+  .work-poster{position:relative; border:0; padding:0; background:none; display:block; width:100%}
+  .work-poster img{aspect-ratio:9/13; object-fit:cover; width:100%}
+  .work-poster .dur{
+    position:absolute; right:.8rem; bottom:.8rem; background:rgba(8,5,14,.78); color:#fff;
+    font-family:"IBM Plex Mono",monospace; font-size:.78rem; padding:.25rem .6rem; border-radius:999px;
+  }
+  .work-poster .hover-play{
+    position:absolute; inset:0; display:grid; place-items:center; opacity:0; transition:opacity .2s ease;
+    background:rgba(8,5,14,.35); color:#fff;
+  }
+  .work-poster:hover .hover-play, .work-poster:focus-visible .hover-play{opacity:1}
+  .work-body{padding:1.25rem 1.25rem 1.4rem; display:flex; flex-direction:column; gap:.5rem; flex:1}
+  .work-body h3{font-family:"Marcellus",serif; font-weight:400; font-size:1.55rem; margin:0; line-height:1.15}
+  .work-body .artist{color:var(--muted); font-weight:600; font-size:.92rem; margin:0}
+  .work-body .desc{color:var(--muted); margin:0; flex:1}
+  .tags{display:flex; gap:.45rem; flex-wrap:wrap; margin-top:.4rem}
+  .watch-btn{
+    margin-top:.9rem; align-self:flex-start; display:inline-flex; align-items:center; gap:.5rem;
+    background:var(--ink); color:var(--bg); border:0; border-radius:999px; padding:.7rem 1.3rem; font-weight:700;
+    transition:transform .18s ease;
+  }
+  .watch-btn:hover{transform:translateY(-2px)}
+
+  /* ---------- craft ---------- */
+  .craft{background:var(--ink); color:var(--bg); border-radius:28px; padding:clamp(1.8rem,4vw,3.2rem)}
+  @media (prefers-color-scheme: dark){ .craft{background:var(--surface); color:var(--ink); border:1px solid var(--line)} }
+  .craft h2{font-family:"Marcellus",serif; font-weight:400; font-size:clamp(2rem,4.5vw,3rem); margin:0 0 .6rem; line-height:1.1}
+  .craft .craft-lede{opacity:.75; max-width:38rem; margin:0 0 2.2rem}
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:1.6rem}
+  .step{border-top:1px solid color-mix(in srgb, currentColor 28%, transparent); padding-top:1.1rem}
+  .step .num{font-family:"IBM Plex Mono",monospace; color:var(--amber); font-size:.85rem}
+  .step h3{margin:.5rem 0 .4rem; font-size:1.08rem}
+  .step p{margin:0; opacity:.75; font-size:.95rem}
+
+  /* ---------- about / services ---------- */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start}
+  .about-grid h2{font-family:"Marcellus",serif; font-weight:400; font-size:clamp(2rem,4.5vw,3rem); margin:0 0 1rem; line-height:1.1}
+  .about-grid p{color:var(--muted); margin:0 0 1rem; max-width:34rem}
+  .about-grid p strong{color:var(--ink)}
+  .services{display:grid; gap:.8rem}
+  .service{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.15rem 1.3rem;
+    display:flex; gap:1rem; align-items:flex-start;
+  }
+  .service .dot{width:12px; height:12px; border-radius:50%; flex:none; margin-top:.4rem}
+  .service h3{margin:0 0 .25rem; font-size:1.05rem}
+  .service p{margin:0; color:var(--muted); font-size:.95rem}
+
+  footer{border-top:1px solid var(--line); padding:2rem 0 2.6rem; color:var(--muted); font-size:.9rem}
+  .foot-in{display:flex; justify-content:space-between; gap:1.5rem; flex-wrap:wrap}
+  .foot-in .wordmark{color:var(--ink); font-size:1.15rem}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1; transform:none}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1; transform:none} }
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr; gap:2.2rem}
+    .player-grid{grid-template-columns:1fr; gap:2rem}
+    .player-shell{max-width:400px}
+    .works{grid-template-columns:1fr; max-width:460px; margin-inline:auto}
+    .steps{grid-template-columns:1fr 1fr}
+    .about-grid{grid-template-columns:1fr; gap:2rem}
+  }
+  @media (max-width:560px){
+    .hero{padding-top:2.2rem}
+    .stats{gap:1.4rem}
+    .steps{grid-template-columns:1fr}
+    .triptych{gap:.55rem}
+    .trip .trip-label{font-size:.68rem; padding:.9rem .45rem .45rem}
+    .trip .trip-label small{display:none}
+    .nav-links a{padding:.5rem .55rem; font-size:.88rem}
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Portfolio">
+  <div class="wrap nav-in">
+    <a class="wordmark" href="#top">JACK<span>.</span></a>
+    <div class="nav-links">
+      <a href="#watch">Watch</a>
+      <a href="#works">Films</a>
+      <a href="#craft">Craft</a>
+      <a href="#about">About</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Songs you<br />can <em>see.</em></h1>
+      <p class="lede">I'm Jack. I turn full-length tracks into <strong>vertical lyric films</strong> — nearly every line gets its own animated scene, timed closely to the voice. No loops, no filler frames: the picture follows the song.</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="#watch">
+          <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg>
+          Watch the films
+        </a>
+        <a class="btn btn-ghost" href="#craft">How they're made</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>3</b><span>films showcased</span></div>
+        <div class="stat"><b>10:18</b><span>of finished video</span></div>
+        <div class="stat"><b>79</b><span>lyric scenes painted</span></div>
+        <div class="stat"><b>9:16</b><span>made for the phone</span></div>
+      </div>
+    </div>
+    <div class="triptych" aria-label="Featured films">
+      <button class="trip" type="button" data-play="bairan" aria-label="Play Bairan">
+        <img src="posters/bairan.jpg" alt="Bairan poster — a young man in a sunset village lane, her glowing memory walking beside him" />
+        <span class="trip-label">Bairan<small>Haryanvi duet · 3:04</small></span>
+      </button>
+      <button class="trip" type="button" data-play="kun" aria-label="Play Kun Faya Kun">
+        <img src="posters/kun-faya-kun.jpg" alt="Kun Faya Kun poster — a seeker with arms raised before a spiral galaxy" />
+        <span class="trip-label">Kun Faya Kun<small>Sufi qawwali · 6:21</small></span>
+      </button>
+      <button class="trip" type="button" data-play="mashup" aria-label="Play Kun Faya Kun × Bairan mashup">
+        <img src="posters/mashup.jpg" alt="Mashup poster — a qawwali singer at a harmonium under lanterns and a crescent moon" />
+        <span class="trip-label">Kun × Bairan<small>Mashup edit · 0:53</small></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="player-section" id="watch">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Now showing</h2>
+        <p>Pick a film from the playlist — it loads right here in the player, full track, start to finish.</p>
+      </div>
+    </div>
+    <div class="player-grid">
+      <div class="player-shell">
+        <video id="player" controls playsinline preload="metadata" poster="posters/kun-faya-kun.jpg">
+          <source id="player-src" src="videos/kun-faya-kun.mp4" type="video/mp4" />
+          Your browser can't play this video.
+        </video>
+        <button class="big-play" id="big-play" type="button" aria-label="Play Kun Faya Kun">
+          <span class="disc">
+            <svg width="26" height="30" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1.5v13l12-6.5z" fill="#fff"/></svg>
+          </span>
+          <span id="big-play-label">Play Kun Faya Kun · 6:21</span>
+        </button>
+      </div>
+      <div>
+        <div class="now-meta" id="now-meta"></div>
+        <h3 class="now-title" id="now-title">Kun Faya Kun</h3>
+        <p class="now-artist" id="now-artist"></p>
+        <p class="now-desc" id="now-desc"></p>
+        <div class="chapters" id="chapters-box">
+          <h3 id="chapters-heading">Jump to a moment</h3>
+          <div class="chapter-row" id="chapter-row"></div>
+          <ul class="scene-notes" id="scene-notes"></ul>
+        </div>
+        <div class="playlist" role="group" aria-label="Playlist">
+          <h3>Playlist</h3>
+          <div id="playlist"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>The films</h2>
+        <p>Two full-length lyric films and one mashup — each built scene by scene around the words.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter films">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" type="button" data-filter="full" aria-pressed="false">Full-length</button>
+        <button class="filter" type="button" data-filter="mashup" aria-pressed="false">Mashup</button>
+      </div>
+    </div>
+    <div class="works" id="works-grid"></div>
+  </div>
+</section>
+
+<section id="craft">
+  <div class="wrap">
+    <div class="craft">
+      <h2>Cut to the voice, not the grid.</h2>
+      <p class="craft-lede">Most lyric videos guess where the words fall. These don't. Each film starts from the actual recording and is built outward from the singer's phrasing.</p>
+      <div class="steps">
+        <div class="step">
+          <span class="num">01</span>
+          <h3>Listen first</h3>
+          <p>Timing is pulled from the track itself — word-level timestamps where the vocals allow — so lines appear as they're sung, not over instrumental passages.</p>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <h3>Scenes matched to lines</h3>
+          <p>Lyrics get imagery matched to what they actually say — anklets, an empty doorway, dye vats, whirling dervishes — instead of a few frames on repeat.</p>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <h3>Kinetic type</h3>
+          <p>Words pop and pulse on the beat and the qawwali claps, with words highlighted as they land. Choruses get bigger motion than verses.</p>
+        </div>
+        <div class="step">
+          <span class="num">04</span>
+          <h3>Rendered in Remotion</h3>
+          <p>Scenes, type and timing are composed in code and rendered vertical-first at 9:16, so the film fills a phone screen edge to edge.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div >
+      <h2>About the work</h2>
+      <p>These films started as a simple frustration: lyric videos that repeat three frames for three minutes while the words drift out of sync. So I built the opposite — <strong>full songs, uncut</strong>, where the visuals carry the story the lyrics are telling.</p>
+      <p><strong>Bairan</strong> follows a Haryanvi duet through thirty scenes — his amber sunsets, her pink moonlight. <strong>Kun Faya Kun</strong> traces a seeker's journey across forty-nine scenes, from the opening dua to a petal-storm climax. The <strong>mashup</strong> cuts the two worlds together on the beat.</p>
+      <p>Everything here is a lyric motion-graphics edit; the original recordings belong to their respective artists and labels.</p>
+    </div>
+    <div class="services">
+      <div class="service">
+        <span class="dot" style="background:var(--rose)"></span>
+        <div>
+          <h3>Full-length lyric films</h3>
+          <p>An entire track, scene-led and lyric-timed, with kinetic typography — like Bairan and Kun Faya Kun above.</p>
+        </div>
+      </div>
+      <div class="service">
+        <span class="dot" style="background:var(--teal)"></span>
+        <div>
+          <h3>Mashup &amp; remix edits</h3>
+          <p>Two songs woven hook-to-hook on the beat, with visuals that bridge both worlds.</p>
+        </div>
+      </div>
+      <div class="service">
+        <span class="dot" style="background:var(--amber)"></span>
+        <div>
+          <h3>Vertical shorts &amp; reels</h3>
+          <p>9:16 cuts made for phones — kinetic lyric typography that reads at a glance, mid-scroll.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <span class="wordmark">JACK<span style="color:var(--amber)">.</span></span>
+      <div>Music video portfolio · Lyric motion graphics</div>
+    </div>
+    <div>
+      <div>Bairan — Banjaare × Simran Kaur Dhadli</div>
+      <div>Kun Faya Kun — A. R. Rahman · Javed Ali · Mohit Chauhan (Rockstar)</div>
+      <div>Edits by Jack · 2026</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+var FILMS = {
+  kun: {
+    title: "Kun Faya Kun",
+    artist: "A. R. Rahman · Javed Ali · Mohit Chauhan — from Rockstar",
+    kind: "full",
+    duration: "6:21",
+    src: "videos/kun-faya-kun.mp4",
+    poster: "posters/kun-faya-kun.jpg",
+    alt: "Kun Faya Kun poster — a seeker with arms raised before a spiral galaxy",
+    meta: ["Full-length film", "49 scenes", "9:16 vertical", "Word-synced"],
+    desc: "The complete 6:21 qawwali, uncut. <strong>Forty-nine distinct scenes</strong> follow the seeker from the opening dua through dye vats and whirling dervishes to a petal-storm climax — lyrics timed from the actual vocals.",
+    cardDesc: "The full Sufi qawwali as a seeker's journey — 49 scenes, from dua to dawn, with lines landing on the voice.",
+    tags: ["Sufi", "Qawwali", "Full track"],
+    chapters: [
+      { t: 21,  label: "Kadam badha le" },
+      { t: 66,  label: "Rangreza chant" },
+      { t: 85,  label: "Kun Faya Kun chorus" },
+      { t: 196, label: "Sajra savera" },
+      { t: 277, label: "O mujhpe karam" },
+      { t: 331, label: "Tu hai mujh mein samaaya" }
+    ]
+  },
+  bairan: {
+    title: "Bairan",
+    artist: "Banjaare × Simran Kaur Dhadli — Haryanvi duet",
+    kind: "full",
+    duration: "3:04",
+    src: "videos/bairan.mp4",
+    poster: "posters/bairan.jpg",
+    alt: "Bairan poster — a young man in a sunset village lane, her glowing memory walking beside him",
+    meta: ["Full-length film", "30 scenes", "9:16 vertical", "Duet"],
+    desc: "The entire 3:04 duet with <strong>thirty scenes matched line by line</strong> — anklets in his hands, awake on the charpai, her writing fate by oil lamp. Amber sunsets carry his verses; pink moonlight carries hers.",
+    cardDesc: "A Haryanvi love duet told in 30 scenes — his amber sunsets, her pink moonlight, no frame repeated back-to-back.",
+    tags: ["Haryanvi", "Duet", "Full track"],
+    notes: [
+      "His verses: village lanes at golden hour, her memory glowing beside him",
+      "Her verses: moonlit rooms, oil lamps, his shawl held close",
+      "Choruses: the couple together, motion at its biggest"
+    ]
+  },
+  mashup: {
+    title: "Kun Faya Kun × Bairan",
+    artist: "Mashup edit — qawwali meets Haryanvi folk-pop",
+    kind: "mashup",
+    duration: "0:53",
+    src: "videos/kun-x-bairan-mashup.mp4",
+    poster: "posters/mashup.jpg",
+    alt: "Mashup poster — a qawwali singer at a harmonium under lanterns and a crescent moon",
+    meta: ["Mashup edit", "53 seconds", "9:16 vertical", "Beat-cut"],
+    desc: "A 53-second collision of two worlds: Bairan's chorus answers Kun Faya Kun's refrain, hook to hook, <strong>cut on the beat</strong> with kinetic lyric type popping through lantern-lit dargah and village scenes.",
+    cardDesc: "Two songs, one heartbeat — Bairan's chorus and Kun Faya Kun's refrain traded hook-to-hook in 53 seconds.",
+    tags: ["Mashup", "Remix", "Short"],
+    notes: [
+      "Opens on the harmonium, lanterns and whirling dervishes",
+      "Hooks trade places on the beat — folk-pop into qawwali",
+      "Closes on both refrains layered together"
+    ]
+  },
+  endoftheworld: {
+    title: "The End of the World",
+    artist: "Sienna Spiro — from Avengers: Doomsday",
+    kind: "full",
+    duration: "2:51",
+    src: "videos/end-of-the-world.mp4",
+    poster: "posters/end-of-the-world.jpg",
+    alt: "The End of the World poster — a woman in a black gown under a spotlight, string orchestra around her",
+    meta: ["Full-length film", "31 scenes", "9:16 vertical", "Word-synced"],
+    desc: "The complete 2:51 ballad, uncut. <strong>Thirty-one distinct scenes</strong> follow one woman through a world that refuses to end — sun still shining, sea still rushing to shore, stars still glowing — lyrics timed word by word from the actual vocal.",
+    cardDesc: "A romantic apocalypse in 31 scenes — nature carries on while her world quietly ends, every line landing on the voice.",
+    tags: ["Ballad", "Cinematic", "Full track"],
+    chapters: [
+      { t: 7,   label: "Why does the sun go on shining?" },
+      { t: 35,  label: "Why do the birds go on singing?" },
+      { t: 63,  label: "I woke up in the morning" },
+      { t: 91,  label: "Why does my heart go on beating?" },
+      { t: 133, label: "Final refrain" }
+    ]
+  },
+  phirsedost: {
+    title: "Phir Se Dost?",
+    artist: "Melodic Desi hip-hop / lo-fi trap — 88 BPM",
+    kind: "full",
+    duration: "3:13",
+    src: "videos/phir-se-dost.mp4",
+    poster: "posters/phir-se-dost.jpg",
+    alt: "Phir Se Dost poster — two silhouettes shaking hands at sunrise over a rainy city",
+    meta: ["Full-length film", "48 scenes", "9:16 vertical", "Kinetic lyrics"],
+    desc: "The complete 3:13 track, uncut. After the breakup, one question remains — <strong>can we be friends again?</strong> Forty-eight rainy-night scenes follow every line: archived chats, muted stories, chai-tapri memories, typing \u201cHi\u201d and backspacing, with kinetic typography that changes character per section — intimate intro, swelling chorus, punchy rap verses, whispered outro.",
+    cardDesc: "Breakup ke baad, kya hum phir se dost ban sakte hain? A rainy lo-fi hip-hop film in 48 scenes.",
+    tags: ["Desi Hip-Hop", "Lo-Fi", "Full track"],
+    chapters: [
+      { t: 22,  label: "Toot gaya rishta — chorus" },
+      { t: 44,  label: "Verse 1 — breakup rap" },
+      { t: 99,  label: "Verse 2 — chai tapri days" },
+      { t: 132, label: "Bridge — type karke backspace" },
+      { t: 144, label: "Final chorus" },
+      { t: 180, label: "Bas ek Hi bhej dena" }
+    ]
+  }
+};
+var ORDER = ["kun", "bairan", "endoftheworld", "phirsedost", "mashup"];
+var current = "kun";
+
+var player = document.getElementById("player");
+var playerSrc = document.getElementById("player-src");
+var bigPlay = document.getElementById("big-play");
+var bigPlayLabel = document.getElementById("big-play-label");
+
+function fmt(s){
+  var m = Math.floor(s / 60), r = s % 60;
+  return m + ":" + (r < 10 ? "0" : "") + r;
+}
+function playIcon(){
+  return '<svg width="13" height="15" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1.5v13l12-6.5z" fill="currentColor"/></svg>';
+}
+
+function renderNow(id){
+  var f = FILMS[id];
+  document.getElementById("now-title").textContent = f.title;
+  document.getElementById("now-artist").textContent = f.artist;
+  document.getElementById("now-desc").innerHTML = f.desc;
+  document.getElementById("now-meta").innerHTML =
+    f.meta.map(function(m, i){
+      return '<span class="chip' + (i === 0 ? " accent" : "") + '">' + m + "</span>";
+    }).join("") + '<span class="chip">' + f.duration + "</span>";
+  bigPlay.setAttribute("aria-label", "Play " + f.title);
+  bigPlayLabel.textContent = "Play " + f.title + " · " + f.duration;
+
+  var row = document.getElementById("chapter-row");
+  var notes = document.getElementById("scene-notes");
+  var heading = document.getElementById("chapters-heading");
+  if (f.chapters){
+    heading.textContent = "Jump to a moment";
+    row.innerHTML = f.chapters.map(function(c){
+      return '<button class="chapter" type="button" data-seek="' + c.t + '"><time>' + fmt(c.t) + "</time>" + c.label + "</button>";
+    }).join("");
+    notes.innerHTML = "";
+    row.querySelectorAll("[data-seek]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        player.currentTime = Number(btn.getAttribute("data-seek"));
+        bigPlay.hidden = true;
+        player.play();
+      });
+    });
+  } else {
+    heading.textContent = "Inside the film";
+    row.innerHTML = "";
+    notes.innerHTML = (f.notes || []).map(function(n){ return "<li>" + n + "</li>"; }).join("");
+  }
+
+  document.querySelectorAll(".track").forEach(function(el){
+    el.setAttribute("aria-pressed", el.getAttribute("data-film") === id ? "true" : "false");
+  });
+}
+
+function loadFilm(id, autoplay){
+  current = id;
+  var f = FILMS[id];
+  player.pause();
+  player.poster = f.poster;
+  playerSrc.src = f.src;
+  player.load();
+  bigPlay.hidden = !!autoplay;
+  renderNow(id);
+  if (autoplay){
+    var p = player.play();
+    if (p && p.catch) p.catch(function(){ bigPlay.hidden = false; });
+  }
+}
+
+function buildPlaylist(){
+  var box = document.getElementById("playlist");
+  box.innerHTML = ORDER.map(function(id){
+    var f = FILMS[id];
+    return '<button class="track" type="button" data-film="' + id + '" aria-pressed="' + (id === current) + '" aria-label="Play ' + f.title + '">' +
+      '<img src="' + f.poster + '" alt="" />' +
+      '<span class="t-main"><span class="t-title">' + f.title + '</span>' +
+      '<span class="t-sub">' + f.artist + "</span></span>" +
+      '<span class="t-dur">' + f.duration + "</span>" +
+      '<span class="t-state">' + playIcon() + "</span></button>";
+  }).join("");
+  box.querySelectorAll(".track").forEach(function(el){
+    el.addEventListener("click", function(){ loadFilm(el.getAttribute("data-film"), true); });
+  });
+}
+
+function buildWorks(){
+  var grid = document.getElementById("works-grid");
+  grid.innerHTML = ORDER.map(function(id){
+    var f = FILMS[id];
+    return '<article class="work" data-kind="' + f.kind + '">' +
+      '<button class="work-poster" type="button" data-play="' + id + '" aria-label="Play ' + f.title + '">' +
+        '<img src="' + f.poster + '" alt="' + f.alt + '" loading="lazy" />' +
+        '<span class="hover-play"><svg width="34" height="40" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1.5v13l12-6.5z" fill="#fff"/></svg></span>' +
+        '<span class="dur">' + f.duration + "</span></button>" +
+      '<div class="work-body"><h3>' + f.title + '</h3>' +
+      '<p class="artist">' + f.artist + "</p>" +
+      '<p class="desc">' + f.cardDesc + "</p>" +
+      '<div class="tags">' + f.tags.map(function(t){ return '<span class="chip">' + t + "</span>"; }).join("") + "</div>" +
+      '<button class="watch-btn" type="button" data-play="' + id + '">' + playIcon() + " Watch film</button>" +
+      "</div></article>";
+  }).join("");
+}
+
+function goPlay(id){
+  loadFilm(id, true);
+  document.getElementById("watch").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.addEventListener("click", function(e){
+  var el = e.target.closest("[data-play]");
+  if (el) goPlay(el.getAttribute("data-play"));
+});
+
+bigPlay.addEventListener("click", function(){
+  bigPlay.hidden = true;
+  var p = player.play();
+  if (p && p.catch) p.catch(function(){ bigPlay.hidden = false; });
+});
+player.addEventListener("pause", function(){
+  if (player.currentTime === 0 || player.ended) bigPlay.hidden = false;
+});
+player.addEventListener("ended", function(){ bigPlay.hidden = false; });
+
+document.querySelectorAll(".filter").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll(".filter").forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+    btn.setAttribute("aria-pressed", "true");
+    var kind = btn.getAttribute("data-filter");
+    document.querySelectorAll(".work").forEach(function(card){
+      card.hidden = !(kind === "all" || card.getAttribute("data-kind") === kind);
+    });
+  });
+});
+
+buildPlaylist();
+buildWorks();
+renderNow(current);
+
+if ("IntersectionObserver" in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+} else {
+  document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+}
+</script>
+</body>
+</html>
