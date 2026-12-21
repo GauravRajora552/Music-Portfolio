@@ -541,9 +541,26 @@ var FILMS = {
       { t: 144, label: "Final chorus" },
       { t: 180, label: "Bas ek Hi bhej dena" }
     ]
-  }
+  },
+  kiskahisab: {
+  title: "Kiska Hisab ?",
+  artist: "G × RAJORA — Desi hip-hop / lo-fi trap",
+  kind: "full",              // "full" or "mashup" — controls the filter buttons
+  duration: "2:23",
+  src: "videos/kiska-hisaab.mp4",
+  poster: "posters/Kiska_Hisaab.jpg",
+  alt: "Kiska Hisab ? poster description",
+  meta: ["Full-length film", "40 scenes", "9:16 vertical", "Kinetic lyrics"],
+  desc: "Long description shown under the player. <strong>Bold works.</strong>",
+  cardDesc: "One-line description for the films grid card.",
+  tags: ["Hip-Hop", "Full track"],
+  chapters: [
+    { t: 22, label: "Chorus" },      // t = seconds, jump points under player
+    { t: 60, label: "Verse 1" }
+  ]
+}
 };
-var ORDER = ["kun", "bairan", "endoftheworld", "phirsedost", "mashup"];
+var ORDER = ["phirsedost", "kiskahisab","bairan","kun",  "endoftheworld", "mashup"];
 var current = "kun";
 
 var player = document.getElementById("player");
